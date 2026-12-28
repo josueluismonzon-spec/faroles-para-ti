@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para la pequeña Ale</title>
+<meta name="claude:search" content="Página personal con cinco faroles de papel sobre un lago al anochecer. Cada día, del 28 de diciembre al 1 de enero, se enciende un farol y al tocarlo se abre una carta corta. Es un calendario de cartas con cuenta regresiva, parecido a un calendario de adviento.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#0c2a3a;--ink:#fff6e6;--glow:#ffd07a;--coral:#ee8465;--paper:#fff3d9;--pen:#23323a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Gaegu,'Comic Sans MS',cursive;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{position:relative;min-height:max(100%,640px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header{text-align:center;padding:32px 20px 0}
+h1{font-size:clamp(40px,11vw,52px)}
+header p{margin:8px auto 0;max-width:32ch}
+#sky{position:relative;flex:1;width:min(100%,760px);margin:0 auto;min-height:400px}
+.f{position:absolute;width:84px;padding:0;border:0;background:none;transform:translate(-50%,-50%);transition:top 5s ease-in-out,scale 5s ease-in-out}
+.f svg{display:block;width:100%;overflow:visible;animation:v 6s ease-in-out infinite alternate}
+.f.last{width:116px}
+.f span{display:block;width:max-content;margin:6px auto 0;padding:1px 10px;border-radius:20px;background:#0c2a3ad9;font-size:14px;font-weight:700}
+.f .halo{opacity:0}.f.on .halo{opacity:1}
+.f .pa{fill:#3c6170}.f .pb{fill:#2e4f5d}.f .rim{fill:#23404d}
+.f.on .pa{fill:#ffc163}.f.on .pb{fill:#f39a55}.f.on .rim{fill:#a9502f}
+.f .fl{display:none}.f.on .fl{display:block}.f.on .lk{display:none}
+.f.new span{background:var(--glow);color:#23323a}
+.f.gone{top:2%!important;scale:.6}
+@keyframes v{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+#msg{margin:0 auto 26px;padding:10px 20px;max-width:calc(100% - 32px);border-radius:14px;background:#0a2230e6;text-align:center;font-size:16px}
+</style>
+<main>
+<svg class="bg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a3a"/><stop offset=".6" stop-color="#23606f"/><stop offset="1" stop-color="#ee8465"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9705c"/><stop offset=".35" stop-color="#2c6472"/><stop offset="1" stop-color="#0c2a3a"/></linearGradient>
+</defs>
+<rect width="800" height="830" fill="url(#s)"/>
+<g id="st" fill="#fff6e6"></g>
+<path d="M0 760Q90 735 170 660Q215 612 240 610Q262 610 300 655Q380 745 500 775L800 790V830H0Z" fill="#3b6f78"/>
+<path d="M240 610Q262 610 300 655Q380 745 500 775L560 830H330Q290 700 240 610Z" fill="#2f5f6b"/>
+<path d="M300 830Q430 770 510 675Q545 632 566 632Q590 632 622 676Q690 765 800 790V830Z" fill="#1f4a58"/>
+<path d="M566 632Q590 632 622 676Q690 765 800 790V830H650Q620 720 566 632Z" fill="#173c4a"/>
+<rect y="828" width="800" height="172" fill="url(#w)"/>
+<g fill="#ffd9a0" opacity=".55"><rect x="330" y="852" width="120" height="3" rx="2"/><rect x="250" y="874" width="70" height="3" rx="2"/><rect x="470" y="880" width="110" height="3" rx="2"/><rect x="360" y="906" width="150" height="3" rx="2"/><rect x="290" y="940" width="80" height="3" rx="2"/></g>
+</svg>
+<header><h1>Para la pequeña Ale</h1><p>Cada día se enciende un farol, de aquí a Año Nuevo. Adentro hay unas palabras para ti.</p></header>
+<div id="sky"></div>
+<p id="msg" role="status"></p>
+</main>
+<style>
+dialog{width:min(520px,calc(100% - 32px));max-height:86%;overflow:auto;padding:30px 26px 24px;border:0;border-radius:6px;background:var(--paper);color:var(--pen);box-shadow:0 0 90px #ffc16380}
+dialog::backdrop{background:#071a25cc}
+dialog[open]{animation:ab .5s ease-out}
+@keyframes ab{from{opacity:0;transform:translateY(24px)}}
+dialog small{font-size:15px;font-weight:700;color:#a4452a}
+dialog h2{font-size:34px;margin:4px 0 14px}
+dialog p{margin:0 0 14px}
+#fi{font:700 27px Gaegu,cursive}
+#x{display:block;width:100%;min-height:48px;margin-top:18px;border:0;border-radius:10px;background:#1f4a58;color:#fff6e6;font-weight:700}
+</style>
+<dialog id="d" aria-labelledby="t"><small id="q"></small><h2 id="t"></h2><div id="b"></div><p id="fi">Josué</p><button id="x">Cerrar la carta</button></dialog>
+<script>
+{
+const C=[
+{f:'28 de diciembre',l:'28 dic',x:18,y:80,t:'Hola, pequeña Ale',p:['Te hice este lugar porque hay cosas que me cuesta decirte de frente.','Cada día, de aquí a Año Nuevo, se va a encender un farol. No tienes que responder nada. Solo quiero que lo leas con calma.','Hoy empiezo por lo más fácil: gracias por existir en mi vida.']},
+{f:'29 de diciembre',l:'29 dic',x:50,y:60,t:'Lo que haces sin darte cuenta',p:['Tienes una forma de estar que hace que todo pese menos. Un mensaje tuyo ha podido cambiarme el día entero.','Seguramente nunca te lo dije así de claro, y no quería que se terminara el año sin que lo supieras.']},
+{f:'30 de diciembre',l:'30 dic',x:82,y:78,t:'Lo que me llevo',p:['Me llevo tu risa, nuestras pláticas y cada momento en que me dejaste ser yo.','Nada de eso se borra. Pase lo que pase después, tenerte cerca fue de lo más bonito que me ha tocado vivir.']},
+{f:'31 de diciembre',l:'31 dic',x:24,y:28,t:'La última noche del año',p:['Hoy todos hacen una lista de deseos. El mío es sencillo: que seas feliz. De verdad feliz, aunque no me toque verlo de cerca.','Mañana se enciende el último farol. Es el que más me ha costado escribir.']},
+{f:'1 de enero',l:'Año Nuevo',x:68,y:26,t:'Feliz Año Nuevo, pequeña Ale',p:['No podemos volver a estar juntos, y te mereces saber por qué: desgraciadamente, me enamoré de ti.','No lo planeé. Pasó poquito a poco, y cuando me di cuenta ya era demasiado.','Tú tienes tu relación, y yo no quiero ser alguien que se interponga en ella. Quedarme cerca, fingiendo que no siento nada, no sería justo para ti, ni para tu relación, ni para mí.','Por eso me despido. Por eso me voy. No es enojo, y tú no hiciste nada malo. Es mi manera de quererte bien.','Yo voy a estar bien. Tú sé muy feliz. Gracias por todo.']}];
+const T0=Date.UTC(2026,11,28,6),D=864e5,$=i=>document.getElementById(i);
+const abre=i=>T0+i*D;
+let vis=[];try{vis=JSON.parse(localStorage.getItem('ale-cartas'))||[]}catch(e){}
+let s='';for(let i=0;i<70;i++)s+=`<circle cx="${i*137%800}" cy="${i*i*31%560}" r="${1+i%3*.6}" opacity="${.35+i%4*.18}"/>`;$('st').innerHTML=s;
+$('sky').innerHTML=C.map((c,i)=>`<button class="f${i==4?' last':''}" id="f${i}" style="left:${c.x}%;top:${c.y}%"><svg viewBox="0 0 100 112" aria-hidden="true"><defs><radialGradient id="h${i}"><stop offset="0" stop-color="#ffd07a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd07a" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="50" cy="58" r="95" fill="url(#h${i})"/><path class="pa" d="M22 14Q50 0 78 14Q94 50 76 98H24Q6 50 22 14Z"/><path class="pb" d="M60 7Q70 9 78 14Q94 50 76 98H60Q74 50 60 7Z"/><path class="rim" d="M22 95H78L75 105H25Z"/><path class="fl" d="M50 62Q64 78 50 92Q36 78 50 62Z" fill="#fff6d8"/><g class="lk" fill="none" stroke="#a9c4cb" stroke-width="4"><rect x="39" y="54" width="22" height="18" rx="3" fill="#a9c4cb"/><path d="M43 54V47a7 7 0 0 1 14 0V54"/></g></svg><span>${c.l}</span></button>`).join('');
+let act=-1;
+function falta(ms){const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return[d&&`${d} ${d>1?'días':'día'}`,h&&`${h} h`,!d&&n&&`${n} min`].filter(Boolean).join(' ')}
+function pinta(){const a=Date.now();
+C.forEach((c,i)=>{const on=a>=abre(i),b=$('f'+i);b.classList.toggle('on',on);b.classList.toggle('new',on&&!vis.includes(i));b.setAttribute('aria-label',`${c.f}: ${on?'abrir carta':'todavía cerrado'}`)});
+const n=C.findIndex((c,i)=>a<abre(i)),p=C.findIndex((c,i)=>a>=abre(i)&&!vis.includes(i));
+$('msg').textContent=p>=0?'Toca el farol encendido para leer tu carta.':n>=0?`El próximo farol se enciende en ${falta(abre(n)-a)}.`:'Ya se encendieron todos. Puedes volver a leerlos cuando quieras.'}
+C.forEach((c,i)=>$('f'+i).addEventListener('click',()=>{const r=abre(i)-Date.now();
+if(r>0){$('msg').textContent=`Este farol se enciende el ${c.f}. Faltan ${falta(r)}.`;return}
+act=i;$('q').textContent=c.f;$('t').textContent=c.t;$('b').innerHTML=c.p.map(x=>`<p>${x}</p>`).join('');$('d').showModal();$('d').scrollTop=0;
+if(!vis.includes(i)){vis.push(i);try{localStorage.setItem('ale-cartas',JSON.stringify(vis))}catch(e){}}}));
+$('x').addEventListener('click',()=>$('d').close());
+$('d').addEventListener('click',e=>{if(e.target==$('d'))$('d').close()});
+$('d').addEventListener('close',()=>{if(act==4)$('f4').classList.add('gone');pinta()});
+pinta();setInterval(pinta,3e4);
+}
+</script></body></html>
